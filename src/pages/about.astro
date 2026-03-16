@@ -1,0 +1,189 @@
+---
+import PageLayout from "@/layouts/Base.astro";
+import SocialList from "@/components/SocialList.astro";
+---
+
+<PageLayout meta={{ title: "About", description: "Skylar Payne - AI consultant helping engineering teams build AI that actually works." }}>
+	<section class="about-hero">
+		<div class="about-content">
+			<h1 class="page-title">About Me</h1>
+			<p class="tagline"><strong>Founder, Wicked Data LLC</strong></p>
+			
+			<p>
+				I've been building AI systems for over a decade. Google. LinkedIn. Startups you've never heard of. The pattern is always the same: smart teams, ambitious goals, and AI that nobody can explain when it breaks.
+			</p>
+			
+			<p>
+				The question I kept hearing in every standup, every board meeting, every 2am Slack thread: <em>"Why did the model do that?"</em>
+			</p>
+			
+			<p>And usually, nobody knew.</p>
+
+			<SocialList />
+		</div>
+	</section>
+
+	<section class="about-section">
+		<h2>What I Actually Do</h2>
+		<p>
+			I help engineering teams build AI they can actually understand and improve. Not in a theoretical "here's a framework" way. I get in your codebase, look at your data, and build the evaluation systems that turn "it feels broken" into "here's exactly what's wrong and how to fix it."
+		</p>
+		<p>
+			At Frigade, we got 40% better responses and 75% faster latency. At Sidecar, 35% better response quality. These aren't magic numbers from better prompts. They're the result of having real visibility into what your AI is doing and systematic ways to improve it.
+		</p>
+	</section>
+
+	<section class="about-section">
+		<h2>Why Evaluation Matters</h2>
+		<p>
+			Most AI teams ship and pray. They eyeball a few outputs, say "looks good," and hope for the best.
+		</p>
+		<p>
+			Then something breaks in production, a customer complains, and everyone scrambles. You pull logs, squint at embeddings, tweak a prompt, and hope the problem goes away. Rinse and repeat.
+		</p>
+		<p>
+			The teams that actually ship reliable AI do something different. They measure. They have dashboards. They know their failure modes before users find them. When something breaks, they have a hypothesis in minutes, not days.
+		</p>
+		<p>That's what I help teams build.</p>
+	</section>
+
+	<section class="about-section">
+		<h2>How I Work</h2>
+		<p>
+			I'm not interested in writing you a report that sits in a drawer. I work alongside your team, building real systems with real code. The goal is always to make myself unnecessary. By the time we're done, your team should own everything and understand it completely.
+		</p>
+		<p>Three ways we can work together:</p>
+		<ul>
+			<li><strong>Advisory</strong> ($5k/month): Weekly calls, email access, strategic guidance. You execute, I advise.</li>
+			<li><strong>Embedded Partnership</strong> (from $20k): I join your team for 6-8 weeks. We build together, and I transfer everything I know.</li>
+			<li><strong>Done For You</strong> (from $40k): You're slammed and need results fast. I build it, document it, hand it off.</li>
+		</ul>
+		<p><a href="/services/" class="cactus-link">See full details on Services page →</a></p>
+	</section>
+
+	<section class="about-cta">
+		<h2>The Short Version</h2>
+		<p>
+			If your AI feels like a black box and you're tired of guessing, I can help. I've done this at companies big and small, and the approach works.
+		</p>
+		<p>30 minutes on a call will tell us both if this is a fit.</p>
+		<a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3CkpZYtk-uJZvJyWtuX63t1O8SBklChutMe5rEkw6zm-mSO3H7ZlhK5dG_ebPG6-VGcCO-YC2B" class="btn btn-primary">
+			Schedule a Free Consultation
+		</a>
+		<p class="cta-note">No pitch. Just a conversation about what you're building and whether I can help.</p>
+	</section>
+</PageLayout>
+
+<style>
+	.about-hero {
+		padding: 2rem 0;
+	}
+
+	.page-title {
+		font-size: clamp(1.75rem, 5vw, 2.25rem);
+		font-weight: 700;
+		margin-bottom: 0.5rem;
+		color: var(--color-accent-2);
+	}
+
+	.tagline {
+		color: var(--color-accent);
+		margin-bottom: 1.5rem;
+	}
+
+	.about-content p {
+		margin-bottom: 1rem;
+		line-height: 1.7;
+	}
+
+	.about-content em {
+		color: var(--color-accent);
+	}
+
+	.about-section {
+		margin: 3rem 0;
+		padding-top: 2rem;
+		border-top: 1px dashed var(--color-accent-2);
+	}
+
+	.about-section h2 {
+		font-size: 1.5rem;
+		font-weight: 600;
+		margin-bottom: 1rem;
+		color: var(--color-accent-2);
+	}
+
+	.about-section p {
+		margin-bottom: 1rem;
+		line-height: 1.7;
+	}
+
+	.about-section ul {
+		list-style: none;
+		padding: 0;
+		margin: 1rem 0;
+	}
+
+	.about-section li {
+		padding: 0.75rem 0;
+		padding-left: 1.5rem;
+		position: relative;
+		line-height: 1.6;
+	}
+
+	.about-section li::before {
+		content: "→";
+		position: absolute;
+		left: 0;
+		color: var(--color-accent);
+	}
+
+	.about-cta {
+		margin: 4rem 0 2rem;
+		padding: 2rem;
+		background: var(--color-accent);
+		color: white;
+		border-radius: 12px;
+		text-align: center;
+	}
+
+	.about-cta h2 {
+		font-size: 1.5rem;
+		font-weight: 600;
+		margin-bottom: 1rem;
+		color: white;
+	}
+
+	.about-cta p {
+		margin-bottom: 1rem;
+		max-width: 500px;
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	.btn {
+		display: inline-block;
+		padding: 0.75rem 1.5rem;
+		border-radius: 6px;
+		font-weight: 500;
+		text-decoration: none;
+		transition: all 0.2s ease;
+	}
+
+	.btn-primary {
+		background: white;
+		color: var(--color-accent);
+	}
+
+	.btn-primary:hover {
+		opacity: 0.9;
+		transform: translateY(-1px);
+	}
+
+	.cta-note {
+		font-size: 0.9rem;
+		opacity: 0.85;
+		margin-top: 1rem;
+		margin-bottom: 0;
+	}
+</style>
