@@ -15,24 +15,53 @@ const latestPosts = allPostsByDate.slice(0, MAX_POSTS);
 <PageLayout meta={{ title: "Home" }}>
 	<!-- Hero Section -->
 	<section class="hero">
-		<h1 class="hero-title">Your AI is a black box.<br/>I can fix that.</h1>
+		<h1 class="hero-title">DSPy didn't work. LangChain was a mess.<br/>Here's what does.</h1>
 		<p class="hero-subtitle">
-			I've spent a decade building AI at <strong>Google</strong>, <strong>LinkedIn</strong>, and startups. 
-			Now I help engineering teams turn "why is this broken?" into "here's exactly what to fix."
+			Ten years at <strong>Google</strong>, <strong>LinkedIn</strong>, and startups taught me what actually works in production AI. I share those lessons so you can skip the mistakes.
 		</p>
 		<div class="hero-ctas">
-			<a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3CkpZYtk-uJZvJyWtuX63t1O8SBklChutMe5rEkw6zm-mSO3H7ZlhK5dG_ebPG6-VGcCO-YC2B" class="btn btn-primary">
-				Book a Free Consultation
+			<a href="https://subscribe.skylarbpayne.com/" class="btn btn-primary">
+				Subscribe for Free
 			</a>
-			<a href="https://subscribe.skylarbpayne.com/" class="btn btn-secondary">
-				Subscribe to Newsletter
+			<a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3CkpZYtk-uJZvJyWtuX63t1O8SBklChutMe5rEkw6zm-mSO3H7ZlhK5dG_ebPG6-VGcCO-YC2B" class="btn btn-secondary">
+				Book a Free Consultation
 			</a>
 		</div>
 	</section>
 
+	<!-- Latest Posts -->
+	<section class="mt-16">
+		<h2 class="title text-accent mb-6 text-xl">
+			<a href="/posts/">Latest Writing</a>
+		</h2>
+		<ul class="space-y-4" role="list">
+			{
+				latestPosts.map((p) => (
+					<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
+						<PostPreview post={p} />
+					</li>
+				))
+			}
+		</ul>
+		<div class="mt-6">
+			<a href="/posts/" class="cactus-link">View all posts →</a>
+		</div>
+	</section>
+
+	<!-- Newsletter CTA -->
+	<section class="newsletter-section">
+		<h2 class="section-title">The AI Playbook</h2>
+		<p class="newsletter-desc">
+			Every week I share hard-won lessons from building AI that actually works. No hype. No frameworks-of-the-week. Just what ships.
+		</p>
+		<a href="https://subscribe.skylarbpayne.com/" class="btn btn-primary">
+			Subscribe for Free
+		</a>
+	</section>
+
 	<!-- Social Proof -->
 	<section class="social-proof">
-		<p class="proof-title">Recent Results</p>
+		<p class="proof-title">Results from teams I've worked with</p>
 		<div class="proof-items">
 			<div class="proof-item">
 				<span class="proof-metric">40% better</span>
@@ -51,7 +80,7 @@ const latestPosts = allPostsByDate.slice(0, MAX_POSTS);
 
 	<!-- Services Preview -->
 	<section class="services-preview">
-		<h2 class="section-title">How I Work</h2>
+		<h2 class="section-title">Want hands-on help?</h2>
 		<div class="services-grid">
 			<div class="service-card">
 				<h3>Strategic Advisory</h3>
@@ -75,42 +104,12 @@ const latestPosts = allPostsByDate.slice(0, MAX_POSTS);
 		</div>
 	</section>
 
-	<!-- Newsletter CTA -->
-	<section class="newsletter-section">
-		<h2 class="section-title">Get the AI Playbook</h2>
-		<p class="newsletter-desc">
-			Every week I share what I'm learning about building AI that actually works. Practical stuff, not hype.
-		</p>
-		<a href="https://subscribe.skylarbpayne.com/" class="btn btn-primary">
-			Subscribe for Free
-		</a>
-	</section>
-
-	<!-- Latest Posts -->
-	<section class="mt-16">
-		<h2 class="title text-accent mb-6 text-xl">
-			<a href="/posts/">Latest Writing</a>
-		</h2>
-		<ul class="space-y-4" role="list">
-			{
-				latestPosts.map((p) => (
-					<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
-						<PostPreview post={p} />
-					</li>
-				))
-			}
-		</ul>
-		<div class="mt-6">
-			<a href="/posts/" class="cactus-link">View all posts →</a>
-		</div>
-	</section>
-
 	<!-- Final CTA -->
 	<section class="final-cta">
-		<h2>Ready to fix your AI?</h2>
-		<p>30 minutes on a call will tell us both if this is a fit.</p>
-		<a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3CkpZYtk-uJZvJyWtuX63t1O8SBklChutMe5rEkw6zm-mSO3H7ZlhK5dG_ebPG6-VGcCO-YC2B" class="btn btn-primary">
-			Schedule Free Consultation
+		<h2>Not sure where to start?</h2>
+		<p>30 minutes on a call tells us both if working together is a fit.</p>
+		<a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3CkpZYtk-uJZvJyWtuX63t1O8SBklChutMe5rEkw6zm-mSO3H7ZlhK5dG_ebPG6-VGcCO-YC2B" class="btn btn-secondary-standalone">
+			Schedule a Free Call
 		</a>
 	</section>
 </PageLayout>
@@ -335,6 +334,17 @@ const latestPosts = allPostsByDate.slice(0, MAX_POSTS);
 	.final-cta p {
 		margin-bottom: 1.5rem;
 		opacity: 0.85;
+	}
+
+	.btn-secondary-standalone {
+		background: transparent;
+		border: 2px solid var(--color-accent);
+		color: var(--color-accent);
+	}
+
+	.btn-secondary-standalone:hover {
+		background: var(--color-accent);
+		color: white;
 	}
 
 	/* Mobile */
