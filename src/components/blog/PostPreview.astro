@@ -2,6 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import type { HTMLTag, Polymorphic } from "astro/types";
 import FormattedDate from "@/components/FormattedDate.astro";
+import { formatContentType, getPostContentType } from "@/data/content";
 
 type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
 	post: CollectionEntry<"post">;
@@ -9,16 +10,26 @@ type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
 };
 
 const { as: Tag = "div", post, withDesc = false } = Astro.props;
+const metaParts = [
+	formatContentType(getPostContentType(post)),
+	post.data.readingTime,
+	...post.data.tags.slice(0, 3),
+].filter(Boolean);
 ---
 
 <FormattedDate
 	class="min-w-30 font-semibold text-gray-600 dark:text-gray-400"
 	date={post.data.publishDate}
 />
-<Tag>
-	{post.data.draft && <span class="text-red-500">(Draft) </span>}
-	<a class="cactus-link" href={`/posts/${post.id}/`}>
-		{post.data.title}
-	</a>
-</Tag>
-{withDesc && <q class="line-clamp-3 italic">{post.data.description}</q>}
+<div>
+	<Tag>
+		{post.data.draft && <span class="text-red-500">(Draft) </span>}
+		<a class="cactus-link" href={`/posts/${post.id}/`}>
+			{post.data.title}
+		</a>
+	</Tag>
+	<p class="mt-1 text-xs uppercase tracking-wide text-gray-600 dark:text-gray-400">
+		{metaParts.join(" · ")}
+	</p>
+	{withDesc && <p class="mt-2 line-clamp-3 opacity-80">{post.data.description}</p>}
+</div>

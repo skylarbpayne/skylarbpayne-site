@@ -1,0 +1,80 @@
+---
+import type { CollectionEntry } from "astro:content";
+import PostPreview from "@/components/blog/PostPreview.astro";
+import { getPostsByTags, getSeriesPosts } from "@/data/content";
+import { getAllPosts } from "@/data/post";
+import PageLayout from "@/layouts/Base.astro";
+import { collectionDateSort } from "@/utils/date";
+
+const allPosts = (await getAllPosts()).sort(collectionDateSort) as CollectionEntry<"post">[];
+const explicitSeriesPosts = getSeriesPosts(allPosts, "practical-ai-evals");
+const fallbackEvalPosts = getPostsByTags(allPosts, ["eval", "evals", "ai evals", "evaluation"]);
+const seriesPosts = explicitSeriesPosts.length > 0 ? explicitSeriesPosts : fallbackEvalPosts;
+
+const plannedSequence = [
+	"The Answer is Always Evals",
+	"Evals That Actually Get Used",
+	"A Practical Way to Evaluate Multi-Step and Multi-Turn Agents",
+	"AI Observability is Just Observability",
+	"Patterns for AI Reliability",
+	"Case study: Frigade",
+	"Case study: Sidecar",
+];
+
+const meta = {
+	description:
+		"A practical reading path for AI evals: turning real product failures into review loops, measurement, regression checks, and better systems.",
+	title: "Practical AI Evals",
+};
+---
+
+<PageLayout meta={meta}>
+	<section class="mb-12">
+		<p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-accent">Series</p>
+		<h1 class="title mb-5">Practical AI Evals</h1>
+		<p class="max-w-2xl text-base leading-7 opacity-85">
+			A reading path for teams that need AI quality to become inspectable, fixable,
+			and steadily better. The point is not to worship a metric. The point is to build
+			the loop that tells you what broke, why, and what to change next.
+		</p>
+	</section>
+
+	<section class="mb-12 rounded-xl border border-current/15 p-6">
+		<h2 class="title mb-4 text-xl">Who this is for</h2>
+		<ul class="space-y-3 text-sm leading-6 opacity-85">
+			<li>Engineering leaders trying to make AI quality less mysterious.</li>
+			<li>Product teams shipping agents, RAG, onboarding assistants, copilots, or workflow automation.</li>
+			<li>Builders who have traces, dashboards, and prompts, but not a reliable improvement loop yet.</li>
+		</ul>
+	</section>
+
+	<section class="mb-12">
+		<h2 class="title mb-5 text-xl">Recommended order</h2>
+		{
+			seriesPosts.length > 0 ? (
+				<ol class="space-y-5" role="list">
+					{seriesPosts.map((post) => (
+						<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
+							<PostPreview post={post} withDesc />
+						</li>
+					))}
+				</ol>
+			) : (
+				<ol class="space-y-3 rounded-xl border border-dashed border-current/20 p-5 text-sm leading-6 opacity-80">
+					{plannedSequence.map((title) => <li class="flex gap-3"><span class="text-accent">→</span><span>{title}</span></li>)}
+				</ol>
+			)
+		}
+	</section>
+
+	<section class="grid gap-4 sm:grid-cols-2">
+		<article class="rounded-xl border border-current/15 p-5">
+			<h2 class="mb-2 font-semibold">If you only read one thing</h2>
+			<p class="text-sm leading-6 opacity-80">Start with the piece that turns evals from a measurement project into a product operating loop.</p>
+		</article>
+		<article class="rounded-xl border border-current/15 p-5">
+			<h2 class="mb-2 font-semibold">Where to go next</h2>
+			<p class="text-sm leading-6 opacity-80">Use the <a class="cactus-link" href="/topics/evals/">AI Evals topic hub</a> for concepts, TILs, and future case-study links.</p>
+		</article>
+	</section>
+</PageLayout>

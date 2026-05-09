@@ -11,7 +11,8 @@ export const siteConfig: SiteConfig = {
 			year: "numeric",
 		},
 	},
-	description: "Building AI that actually works. Evaluation-driven development for engineering teams.",
+	description:
+		"Building AI that actually works. Evaluation-driven development for engineering teams.",
 	lang: "en-US",
 	ogLocale: "en_US",
 	title: "Skylar Payne",
@@ -23,6 +24,10 @@ export const menuLinks: { path: string; title: string }[] = [
 	{
 		path: "/",
 		title: "Home",
+	},
+	{
+		path: "/library/",
+		title: "Library",
 	},
 	{
 		path: "/about/",

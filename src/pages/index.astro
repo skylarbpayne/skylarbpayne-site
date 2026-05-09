@@ -1,5 +1,5 @@
 ---
-import { type CollectionEntry, getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
 import PostPreview from "@/components/blog/PostPreview.astro";
 import { getAllPosts } from "@/data/post";
 import PageLayout from "@/layouts/Base.astro";
@@ -46,6 +46,19 @@ const latestPosts = allPostsByDate.slice(0, MAX_POSTS);
 				<span class="proof-metric">35% better</span>
 				<span class="proof-detail">responses at Sidecar Data</span>
 			</div>
+		</div>
+	</section>
+
+	<!-- Library Preview -->
+	<section class="library-preview">
+		<p class="library-kicker">Technical library</p>
+		<h2 class="section-title">The deeper operating system behind the work</h2>
+		<p class="library-desc">
+			Essays, topic hubs, series, and short TILs on AI evals, reliability, agents, RAG, and the craft of building systems that actually improve.
+		</p>
+		<div class="library-links">
+			<a href="/library/" class="btn btn-primary">Explore the Library</a>
+			<a href="/topics/evals/" class="btn btn-secondary">Start with AI Evals</a>
 		</div>
 	</section>
 
@@ -227,6 +240,42 @@ const latestPosts = allPostsByDate.slice(0, MAX_POSTS);
 		font-weight: 600;
 		margin-bottom: 1.5rem;
 		color: var(--color-accent-2);
+	}
+
+	/* Library Preview */
+	.library-preview {
+		border: 1px solid rgba(0, 0, 0, 0.15);
+		border-radius: 12px;
+		padding: 2rem;
+		margin: 4rem 0;
+	}
+
+	:global([data-theme="dark"]) .library-preview {
+		border-color: rgba(255, 255, 255, 0.18);
+		background: rgba(255, 255, 255, 0.04);
+	}
+
+	.library-kicker {
+		color: var(--color-accent);
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.15em;
+		margin-bottom: 0.75rem;
+		text-transform: uppercase;
+	}
+
+	.library-desc {
+		font-size: 1rem;
+		line-height: 1.7;
+		max-width: 640px;
+		opacity: 0.85;
+	}
+
+	.library-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+		margin-top: 1.5rem;
 	}
 
 	/* Services Preview */

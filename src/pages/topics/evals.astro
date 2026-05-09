@@ -1,0 +1,108 @@
+---
+import type { CollectionEntry } from "astro:content";
+import PostPreview from "@/components/blog/PostPreview.astro";
+import { getPostsByContentType, getPostsByTags } from "@/data/content";
+import { getAllPosts } from "@/data/post";
+import PageLayout from "@/layouts/Base.astro";
+import { collectionDateSort } from "@/utils/date";
+
+const allPosts = (await getAllPosts()).sort(collectionDateSort) as CollectionEntry<"post">[];
+const evalPosts = getPostsByTags(allPosts, ["eval", "evals", "ai evals", "evaluation"]);
+const evalTils = getPostsByContentType(evalPosts, "til");
+const canonicalPosts = evalPosts.filter((post) => post.data.contentType !== "til");
+
+const readingPath = [
+	"Why evals are the operating loop for improving AI systems, not a box-checking score.",
+	"How to turn trace review into a failure taxonomy and regression set.",
+	"Where AI judges help, where they lie, and how to calibrate them against human review.",
+	"How online and offline evals fit into the same product improvement loop.",
+];
+
+const meta = {
+	description:
+		"A topic hub for practical AI evals: failure taxonomies, review systems, judge calibration, regression sets, and production feedback loops.",
+	title: "AI Evals",
+};
+---
+
+<PageLayout meta={meta}>
+	<section class="mb-12">
+		<p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-accent">Topic hub</p>
+		<h1 class="title mb-5">AI Evals</h1>
+		<p class="max-w-2xl text-base leading-7 opacity-85">
+			Evals are the operating loop for improving AI systems. Not a leaderboard, not a
+			vibes dashboard, and definitely not a magic judge prompt. The useful version
+			connects real failures to review, measurement, product changes, and regression checks.
+		</p>
+	</section>
+
+	<section class="mb-12 rounded-xl border border-current/15 p-6">
+		<h2 class="title mb-4 text-xl">Start here</h2>
+		<ol class="space-y-3 text-sm leading-6 opacity-85">
+			{readingPath.map((item) => <li class="flex gap-3"><span class="text-accent">→</span><span>{item}</span></li>)}
+		</ol>
+	</section>
+
+	<section class="mb-12">
+		<h2 class="title mb-5 text-xl">Core concepts</h2>
+		<div class="grid gap-4 sm:grid-cols-2">
+			<article class="rounded-xl border border-current/15 p-5">
+				<h3 class="mb-2 font-semibold">Failure taxonomy</h3>
+				<p class="text-sm leading-6 opacity-80">The map of what breaks, why it breaks, and which failures are worth preventing.</p>
+			</article>
+			<article class="rounded-xl border border-current/15 p-5">
+				<h3 class="mb-2 font-semibold">Review UI</h3>
+				<p class="text-sm leading-6 opacity-80">The place humans inspect traces, label failures, and create the ground truth for improvement.</p>
+			</article>
+			<article class="rounded-xl border border-current/15 p-5">
+				<h3 class="mb-2 font-semibold">Judge calibration</h3>
+				<p class="text-sm leading-6 opacity-80">How to keep model-as-judge systems honest instead of outsourcing taste to another black box.</p>
+			</article>
+			<article class="rounded-xl border border-current/15 p-5">
+				<h3 class="mb-2 font-semibold">Regression sets</h3>
+				<p class="text-sm leading-6 opacity-80">The durable examples that make sure yesterday's fix does not become tomorrow's surprise outage.</p>
+			</article>
+		</div>
+	</section>
+
+	<section class="mb-12">
+		<div class="mb-5 flex flex-wrap items-center justify-between gap-4">
+			<h2 class="title text-xl">Related writing</h2>
+			<a class="cactus-link" href="/series/practical-ai-evals/">Open the Practical AI Evals series →</a>
+		</div>
+		{
+			canonicalPosts.length > 0 ? (
+				<ul class="space-y-5" role="list">
+					{canonicalPosts.map((post) => (
+						<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
+							<PostPreview post={post} withDesc />
+						</li>
+					))}
+				</ul>
+			) : (
+				<p class="rounded-xl border border-dashed border-current/20 p-5 text-sm leading-6 opacity-75">
+					No eval-specific posts are tagged yet. This hub is in place so existing and future eval work has a durable home instead of disappearing into the chronological blog.
+				</p>
+			)
+		}
+	</section>
+
+	<section>
+		<h2 class="title mb-5 text-xl">Evals TILs</h2>
+		{
+			evalTils.length > 0 ? (
+				<ul class="space-y-4" role="list">
+					{evalTils.map((post) => (
+						<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
+							<PostPreview post={post} withDesc />
+						</li>
+					))}
+				</ul>
+			) : (
+				<p class="rounded-xl border border-dashed border-current/20 p-5 text-sm leading-6 opacity-75">
+					Future short eval notes will show here below the canonical guides, which is exactly where they belong.
+				</p>
+			)
+		}
+	</section>
+</PageLayout>

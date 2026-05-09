@@ -1,0 +1,176 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
+import PostPreview from "@/components/blog/PostPreview.astro";
+import { getPostsByContentType } from "@/data/content";
+import { getAllPosts } from "@/data/post";
+import PageLayout from "@/layouts/Base.astro";
+import { collectionDateSort } from "@/utils/date";
+
+const allPosts = (await getAllPosts()).sort(collectionDateSort) as CollectionEntry<"post">[];
+const latestPosts = allPosts.slice(0, 5);
+const tilPosts = getPostsByContentType(allPosts, "til");
+const notes = (await getCollection("note"))
+	.filter((note) => note.data.isTil)
+	.sort(collectionDateSort)
+	.slice(0, 4);
+const latestShortNotes = [...tilPosts.slice(0, 4), ...notes.slice(0, 4)].slice(0, 4);
+
+const coreTopics = [
+	{
+		description:
+			"Evaluation loops, failure taxonomies, AI judges, and review systems that teams actually use.",
+		href: "/topics/evals/",
+		title: "AI Evals",
+	},
+	{
+		description:
+			"Patterns for turning prototypes into systems that stay observable, debuggable, and safe under real use.",
+		href: "/posts/",
+		title: "AI Reliability",
+	},
+	{
+		description: "Multi-step workflows, tool use, approval gates, memory, state, and traces.",
+		href: "/posts/",
+		title: "Agents",
+	},
+	{
+		description:
+			"Retrieval quality, grounding, latency, evaluation, and the places RAG still breaks.",
+		href: "/posts/",
+		title: "RAG",
+	},
+];
+
+const series = [
+	{
+		description:
+			"A practical reading path for building evals that improve product behavior instead of becoming dashboard theater.",
+		href: "/series/practical-ai-evals/",
+		title: "Practical AI Evals",
+	},
+	{
+		description:
+			"Reliability, observability, latency, QA, and the engineering loops behind production AI systems.",
+		href: "/posts/",
+		title: "AI Reliability in Production",
+	},
+];
+
+const meta = {
+	description:
+		"A technical library for Skylar Payne's writing on AI evals, reliability, agents, RAG, and systems thinking.",
+	title: "Library",
+};
+---
+
+<PageLayout meta={meta}>
+	<section class="mb-14">
+		<p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-accent">Technical library</p>
+		<h1 class="title mb-5">Build AI systems that actually improve.</h1>
+		<p class="max-w-2xl text-base leading-7 opacity-85">
+			This is the front door for the deeper technical work: evals, reliability, agents,
+			RAG, observability, and the operating loops that keep AI products from becoming a
+			pile of clever demos.
+		</p>
+	</section>
+
+	<section class="mb-14 rounded-xl border border-current/15 p-6">
+		<div class="mb-5 flex flex-wrap items-end justify-between gap-4">
+			<div>
+				<p class="mb-2 text-xs font-semibold uppercase tracking-[0.18em] opacity-65">Start here</p>
+				<h2 class="title text-xl">The shortest useful path</h2>
+			</div>
+			<a class="cactus-link" href="/topics/evals/">Open the evals hub →</a>
+		</div>
+		<div class="grid gap-4 sm:grid-cols-3">
+			<article class="rounded-lg bg-black/5 p-4 dark:bg-white/10">
+				<h3 class="mb-2 font-semibold">1. Understand the loop</h3>
+				<p class="text-sm leading-6 opacity-80">Good evals are not a score. They are the feedback loop for making product behavior better.</p>
+			</article>
+			<article class="rounded-lg bg-black/5 p-4 dark:bg-white/10">
+				<h3 class="mb-2 font-semibold">2. Find the failure modes</h3>
+				<p class="text-sm leading-6 opacity-80">Trace review, taxonomies, and regression sets are how vague “quality” becomes fixable work.</p>
+			</article>
+			<article class="rounded-lg bg-black/5 p-4 dark:bg-white/10">
+				<h3 class="mb-2 font-semibold">3. Ship the operating system</h3>
+				<p class="text-sm leading-6 opacity-80">The durable win is a repeatable review → change → measure loop, not one heroic prompt rewrite.</p>
+			</article>
+		</div>
+	</section>
+
+	<section class="mb-14">
+		<h2 class="title mb-6 text-xl">Core topics</h2>
+		<div class="grid gap-4 sm:grid-cols-2">
+			{coreTopics.map((topic) => (
+				<a class="group rounded-xl border border-current/15 p-5 transition hover:border-accent" href={topic.href}>
+					<h3 class="mb-2 font-semibold group-hover:text-accent">{topic.title}</h3>
+					<p class="text-sm leading-6 opacity-80">{topic.description}</p>
+				</a>
+			))}
+		</div>
+	</section>
+
+	<section class="mb-14">
+		<div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+			<div>
+				<h2 class="title text-xl">TIL / short notes</h2>
+				<p class="mt-2 max-w-xl text-sm leading-6 opacity-75">
+					Small durable lessons from real work: weird eval failures, implementation tricks,
+					debugging patterns, and corrections to naive mental models.
+				</p>
+			</div>
+			<a class="cactus-link" href="/notes/">View all short notes →</a>
+		</div>
+		{
+			latestShortNotes.length > 0 ? (
+				<ul class="grid gap-4 sm:grid-cols-2" role="list">
+					{latestShortNotes.map((item) => {
+						const isPost = "contentType" in item.data;
+						return (
+							<li class="rounded-xl border border-current/15 p-5">
+								<p class="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+									{isPost ? "TIL" : "Short note"}
+								</p>
+								<a class="cactus-link font-semibold" href={isPost ? `/posts/${item.id}/` : `/notes/${item.id}/`}>
+									{item.data.title}
+								</a>
+								{item.data.description && <p class="mt-2 text-sm leading-6 opacity-80">{item.data.description}</p>}
+							</li>
+						);
+					})}
+				</ul>
+			) : (
+				<p class="rounded-xl border border-dashed border-current/20 p-5 text-sm opacity-75">
+					No TILs are published yet. The site now has a first-class lane for them when the first one is ready.
+				</p>
+			)
+		}
+	</section>
+
+	<section class="mb-14">
+		<h2 class="title mb-6 text-xl">Series</h2>
+		<div class="grid gap-4 sm:grid-cols-2">
+			{series.map((item) => (
+				<a class="group rounded-xl border border-current/15 p-5 transition hover:border-accent" href={item.href}>
+					<h3 class="mb-2 font-semibold group-hover:text-accent">{item.title}</h3>
+					<p class="text-sm leading-6 opacity-80">{item.description}</p>
+				</a>
+			))}
+		</div>
+	</section>
+
+	<section>
+		<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+			<h2 class="title text-xl">Latest writing</h2>
+			<a class="cactus-link" href="/posts/">All posts →</a>
+		</div>
+		<ul class="space-y-5" role="list">
+			{latestPosts.map((post) => (
+				<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
+					<PostPreview post={post} withDesc />
+				</li>
+			))}
+		</ul>
+	</section>
+</PageLayout>
