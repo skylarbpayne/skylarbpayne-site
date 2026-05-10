@@ -1,0 +1,224 @@
+---
+import type { CollectionEntry } from "astro:content";
+import PostPreview from "@/components/blog/PostPreview.astro";
+import { getSeriesPosts } from "@/data/content";
+import { getAllPosts } from "@/data/post";
+import PageLayout from "@/layouts/Base.astro";
+import { collectionDateSort } from "@/utils/date";
+
+const allPosts = (await getAllPosts()).sort(collectionDateSort) as CollectionEntry<"post">[];
+const seriesPosts = getSeriesPosts(allPosts, "effective-ai-engineering");
+
+const firstBatch = [
+	{
+		title: "Build Bulkheads Around Your AI Calls",
+		topics: ["AI reliability"],
+	},
+	{
+		title: "Instrument Your AI Calls",
+		topics: ["Evals", "observability"],
+	},
+	{
+		title: "Don’t Just Log, Annotate!",
+		topics: ["Evals", "feedback loops"],
+	},
+	{
+		title: "Structure Your Outputs for Reliable Systems",
+		topics: ["AI reliability"],
+	},
+	{
+		title: "Isolate & Evaluate Your RAG Retriever",
+		topics: ["RAG", "evals"],
+	},
+	{
+		title: "Quality Control Your RAG Chunks",
+		topics: ["RAG"],
+	},
+	{
+		title: "Break Complex Tasks into Evaluable Components",
+		topics: ["Agents", "evals"],
+	},
+	{
+		title: "Output Guardrails",
+		topics: ["Security", "AI reliability"],
+	},
+	{
+		title: "Citation Validation",
+		topics: ["RAG", "AI reliability"],
+	},
+	{
+		title: "Record and Replay",
+		topics: ["Evals", "testing"],
+	},
+	{
+		title: "Human Approval for Risky Tools",
+		topics: ["Agents", "security"],
+	},
+	{
+		title: "Sandboxed Code Agents",
+		topics: ["Agents", "AI coding", "security"],
+	},
+	{
+		title: "Graph-Based Agent Workflows",
+		topics: ["Agents"],
+	},
+];
+
+const topicClusters = [
+	{
+		description:
+			"Bulkheads, structured outputs, retries, guardrails, and the habits that keep demos from hurting real users.",
+		title: "AI reliability",
+	},
+	{
+		description:
+			"Instrumentation, annotation, record/replay, and decomposing fuzzy work into reviewable components.",
+		href: "/topics/evals/",
+		title: "Evals + observability",
+	},
+	{
+		description:
+			"Retriever evals, chunk quality, citation validation, reranking, and query rewriting.",
+		title: "RAG + retrieval",
+	},
+	{
+		description: "Approval gates, sandboxes, state machines, and safer tool-using workflows.",
+		title: "Agents + workflows",
+	},
+];
+
+const meta = {
+	description:
+		"A curated Effective AI Engineering reading path for production-minded AI systems: reliability, evals, RAG, agents, guardrails, and operational feedback loops.",
+	title: "Effective AI Engineering",
+};
+---
+
+<PageLayout meta={meta}>
+	<section class="mb-12">
+		<p class="text-accent mb-3 text-xs font-semibold tracking-[0.2em] uppercase">Series</p>
+		<h1 class="title mb-5">Effective AI Engineering</h1>
+		<p class="max-w-2xl text-base leading-7 opacity-85">
+			A production-minded reading path for building AI systems that are reliable, observable,
+			evaluable, and safe enough to put in front of real users. This series starts from the
+			Mirascope Effective AI tips corpus, but only promotes pieces once they have a useful home in
+			the library.
+		</p>
+	</section>
+
+	<section class="mb-12 rounded-xl border border-current/15 p-6">
+		<div class="grid gap-5 sm:grid-cols-[1.2fr_0.8fr] sm:items-start">
+			<div>
+				<h2 class="title mb-4 text-xl">The shape of the series</h2>
+				<ol class="space-y-3 text-sm leading-6 opacity-85">
+					<li class="flex gap-3">
+						<span class="text-accent">1</span><span
+							>Make AI calls observable before trying to optimize them.</span>
+					</li>
+					<li class="flex gap-3">
+						<span class="text-accent">2</span><span
+							>Turn traces, annotations, and replay into an improvement loop.</span>
+					</li>
+					<li class="flex gap-3">
+						<span class="text-accent">3</span><span
+							>Harden RAG, agents, and tool use around the places production systems actually fail.</span>
+					</li>
+				</ol>
+			</div>
+			<aside class="rounded-lg bg-black/5 p-4 text-sm leading-6 opacity-80 dark:bg-white/10">
+				<p class="mb-2 font-semibold opacity-100">Drafting principle</p>
+				<p>
+					Do not dump all 40 tips into the site. Publish the small batch that creates useful density
+					for topic hubs, then let the rest graduate as drafts get sharper.
+				</p>
+			</aside>
+		</div>
+	</section>
+
+	<section class="mb-12">
+		<h2 class="title mb-5 text-xl">Published path</h2>
+		{
+			seriesPosts.length > 0 ? (
+				<ol class="space-y-5" role="list">
+					{seriesPosts.map((post) => (
+						<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
+							<PostPreview post={post} withDesc />
+						</li>
+					))}
+				</ol>
+			) : (
+				<p class="rounded-xl border border-dashed border-current/20 p-5 text-sm leading-6 opacity-75">
+					No Effective AI Engineering pieces are published yet. The route, structure, and curated
+					queue are ready so the first batch can land without turning the library into a content
+					junk drawer.
+				</p>
+			)
+		}
+	</section>
+
+	<section class="mb-12">
+		<h2 class="title mb-5 text-xl">First TIL batch candidates</h2>
+		<ul class="grid gap-4 sm:grid-cols-2" role="list">
+			{
+				firstBatch.map((tip) => (
+					<li class="rounded-xl border border-current/15 p-5">
+						<h3 class="mb-3 font-semibold">{tip.title}</h3>
+						<div class="flex flex-wrap gap-2">
+							{tip.topics.map((topic) => (
+								<span class="rounded-full bg-black/5 px-2 py-1 text-xs opacity-75 dark:bg-white/10">
+									{topic}
+								</span>
+							))}
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section class="mb-12">
+		<h2 class="title mb-5 text-xl">Topic clusters</h2>
+		<div class="grid gap-4 sm:grid-cols-2">
+			{
+				topicClusters.map((cluster) => {
+					const content = (
+						<>
+							<h3 class="group-hover:text-accent mb-2 font-semibold">{cluster.title}</h3>
+							<p class="text-sm leading-6 opacity-80">{cluster.description}</p>
+						</>
+					);
+
+					return cluster.href ? (
+						<a
+							class="group hover:border-accent rounded-xl border border-current/15 p-5 transition"
+							href={cluster.href}
+						>
+							{content}
+						</a>
+					) : (
+						<article class="rounded-xl border border-current/15 p-5">{content}</article>
+					);
+				})
+			}
+		</div>
+	</section>
+
+	<section class="grid gap-4 sm:grid-cols-2">
+		<article class="rounded-xl border border-current/15 p-5">
+			<h2 class="mb-2 font-semibold">Best next move</h2>
+			<p class="text-sm leading-6 opacity-80">
+				Start with instrumentation, annotation, and record/replay. Those pieces make the feedback
+				loop visible, which gives the rest of the series somewhere concrete to point.
+			</p>
+		</article>
+		<article class="rounded-xl border border-current/15 p-5">
+			<h2 class="mb-2 font-semibold">Where this fits</h2>
+			<p class="text-sm leading-6 opacity-80">
+				Use the <a class="cactus-link" href="/library/">Library</a> as the front door and the <a
+					class="cactus-link"
+					href="/topics/evals/">AI Evals hub</a
+				> as the first topic anchor.
+			</p>
+		</article>
+	</section>
+</PageLayout>
